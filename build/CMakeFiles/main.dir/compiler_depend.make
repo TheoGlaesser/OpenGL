@@ -4,6 +4,7 @@
 CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
   /usr/include/stdc-predef.h \
   ../Application.h \
+  ../glm.h \
   /usr/local/include/glm/vec3.hpp \
   /usr/local/include/glm/ext/vector_bool3.hpp \
   /usr/local/include/glm/detail/type_vec3.hpp \
@@ -489,6 +490,8 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
   ../Shader.h \
   ../Constants.h \
   ../Window.h \
+  ../Texture.cpp \
+  ../Texture.h \
   ../Extern/stb_image.h \
   /usr/include/c++/11/stdlib.h \
   /usr/include/c++/11/math.h \
@@ -507,6 +510,8 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 /usr/include/c++/11/stdlib.h:
 
 ../Extern/stb_image.h:
+
+../Texture.cpp:
 
 ../Window.h:
 
@@ -814,6 +819,8 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 
 /usr/local/include/glm/detail/type_mat4x3.hpp:
 
+/usr/local/include/glm/mat4x3.hpp:
+
 /usr/local/include/glm/ext/matrix_float3x4.hpp:
 
 ../Renderer.h:
@@ -854,10 +861,6 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
-/usr/include/stdlib.h:
-
-/usr/local/include/glm/detail/func_vector_relational.inl:
-
 /usr/local/include/glm/ext/matrix_float4x3.hpp:
 
 /usr/include/c++/11/bits/stl_iterator_base_types.h:
@@ -895,6 +898,8 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 /usr/include/c++/11/bits/hashtable.h:
 
 /usr/local/include/glm/ext/vector_bool2_precision.hpp:
+
+../Texture.h:
 
 /usr/local/include/glm/detail/_fixes.hpp:
 
@@ -948,13 +953,13 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 
 /usr/include/c++/11/bits/stl_uninitialized.h:
 
-/usr/include/c++/11/bits/stl_vector.h:
-
-/usr/include/c++/11/cstddef:
-
 /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
+
+/usr/include/c++/11/bits/stl_vector.h:
+
+/usr/include/c++/11/cstddef:
 
 /usr/include/c++/11/bits/hashtable_policy.h:
 
@@ -988,6 +993,30 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 
 /usr/local/include/glm/detail/type_mat3x4.inl:
 
+/usr/include/endian.h:
+
+/usr/include/c++/11/bits/erase_if.h:
+
+/usr/include/c++/11/bits/ptr_traits.h:
+
+/usr/include/stdint.h:
+
+/usr/include/x86_64-linux-gnu/bits/timesize.h:
+
+/usr/include/x86_64-linux-gnu/c++/11/bits/cpu_defines.h:
+
+/usr/include/stdlib.h:
+
+/usr/local/include/glm/detail/func_vector_relational.inl:
+
+/usr/include/c++/11/cstdarg:
+
+/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
+
+/usr/include/c++/11/type_traits:
+
+/usr/include/c++/11/tuple:
+
 /usr/include/c++/11/bits/codecvt.h:
 
 /usr/include/c++/11/bits/basic_ios.tcc:
@@ -997,6 +1026,8 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 /usr/local/include/glm/detail/type_mat2x4.hpp:
 
 /usr/include/c++/11/ext/type_traits.h:
+
+../glm.h:
 
 /usr/local/include/glm/ext/matrix_double3x2.hpp:
 
@@ -1020,17 +1051,13 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
 
-/usr/include/c++/11/cstdarg:
-
-/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
-
-/usr/include/c++/11/type_traits:
-
-/usr/include/c++/11/tuple:
-
 ../main.cpp:
 
 /usr/local/include/glm/vec3.hpp:
+
+/usr/include/c++/11/bits/concept_check.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
 /usr/include/c++/11/bits/functexcept.h:
 
@@ -1092,31 +1119,15 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 
 /usr/include/c++/11/bits/uses_allocator.h:
 
-/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
-
-/usr/local/include/glm/vec4.hpp:
-
 /usr/local/include/glm/detail/func_trigonometric.inl:
 
 /usr/include/c++/11/bits/stl_iterator_base_funcs.h:
 
 /usr/include/c++/11/bits/cpp_type_traits.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
+/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
-/usr/include/c++/11/bits/concept_check.h:
-
-/usr/include/endian.h:
-
-/usr/include/c++/11/bits/erase_if.h:
-
-/usr/include/c++/11/bits/ptr_traits.h:
-
-/usr/include/stdint.h:
-
-/usr/include/x86_64-linux-gnu/bits/timesize.h:
-
-/usr/include/x86_64-linux-gnu/c++/11/bits/cpu_defines.h:
+/usr/local/include/glm/vec4.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
 
@@ -1313,8 +1324,6 @@ CMakeFiles/main.dir/main.cpp.o: ../main.cpp \
 /usr/local/include/glm/detail/type_mat3x3.inl:
 
 /usr/local/include/glm/ext/vector_double2_precision.hpp:
-
-/usr/local/include/glm/mat4x3.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/wchar.h:
 

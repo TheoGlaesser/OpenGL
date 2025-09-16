@@ -1,6 +1,6 @@
 CMakeFiles/main.dir/main.cpp.o: /home/theoman/Coding/OPENGL/main.cpp \
  /usr/include/stdc-predef.h /home/theoman/Coding/OPENGL/Application.h \
- /usr/local/include/glm/vec3.hpp \
+ /home/theoman/Coding/OPENGL/glm.h /usr/local/include/glm/vec3.hpp \
  /usr/local/include/glm/ext/vector_bool3.hpp \
  /usr/local/include/glm/detail/type_vec3.hpp \
  /usr/local/include/glm/detail/qualifier.hpp \
@@ -424,6 +424,8 @@ CMakeFiles/main.dir/main.cpp.o: /home/theoman/Coding/OPENGL/main.cpp \
  /home/theoman/Coding/OPENGL/Shader.h \
  /home/theoman/Coding/OPENGL/Constants.h \
  /home/theoman/Coding/OPENGL/Window.h \
+ /home/theoman/Coding/OPENGL/Texture.cpp \
+ /home/theoman/Coding/OPENGL/Texture.h \
  /home/theoman/Coding/OPENGL/Extern/stb_image.h \
  /usr/include/c++/11/stdlib.h /usr/include/c++/11/math.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/emmintrin.h \

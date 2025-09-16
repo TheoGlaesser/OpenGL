@@ -1,14 +1,5 @@
 #pragma once
-#define GLM_ENABLE_EXPERIMENTAL
-/////////////////GLM/////////////////////////
-#include <glm/vec3.hpp> // glm::vec3
-#include <glm/vec4.hpp> // glm::vec4
-#include <glm/mat4x4.hpp> // glm::mat4
-#include <glm/ext/matrix_transform.hpp> // glm::translate, glm::rotate, glm::scale
-#include <glm/ext/matrix_clip_space.hpp> // glm::perspective
-#include <glm/ext/scalar_constants.hpp> // glm::pi
-#include <glm/gtc/type_ptr.hpp>
-#include <glm/gtx/string_cast.hpp>
+#include "glm.h"
 
 #include <iostream>
 #include <string>
@@ -26,10 +17,7 @@
 #include "Shader.h"
 #include "Constants.h"
 #include "Window.h"
-
-#define STB_IMAGE_IMPLEMENTATION
-#include "Extern/stb_image.h"
-
+#include "Texture.cpp"
 
 
 class Application
@@ -41,7 +29,6 @@ class Application
   private:
     Window m_window;
 };
-
 
 
 Application::Application()
@@ -64,15 +51,11 @@ void Application::run()
 	unsigned int indices[] =  {
 			0, 1, 3, 2, 3, 1
 	};
-
 	unsigned int memoryOfData = 4 * 8 * sizeof(float);
 	
-
-	//CREATE BUFFERS
 	VertexBuffer vb(vertices, memoryOfData);
 	IndexBuffer ib(indices, 6 * sizeof(unsigned int));
 	
-  ////////VERTEX ATTRIB POINTERS/////////
 	//position
 	GLCall(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), 0));
 	GLCall(glEnableVertexAttribArray(0));
@@ -84,92 +67,112 @@ void Application::run()
 	GLCall(glEnableVertexAttribArray(2));
 
 
-	//CREATE THE SHADER STRINGS
-	ShaderStrings strings = getStrings("../shader.glsl");
+  float right = 0.5;
+  float bottom = -0.5;
+  float left = -0.5;
+  float top = 0.5;
+  float quad[20] = {
+    //x, y, z, lx, ly
+    right, bottom, 0, 1.0, -1.0,
+    right, top, 0, 1.0, 1.0,
+    left, top, 0, -1.0, 1.0,
+    left, bottom, 0, -1.0, -1.0,
+  };
 
-	//////////////CREATE THE SHADER//////////////
+  unsigned int glBuffer;
+  glGenBuffers(1, &glBuffer);
+  glBindBuffer(GL_ARRAY_BUFFER, glBuffer);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(float)*20, quad, GL_STATIC_DRAW);
+
+
+
+	ShaderStrings strings = getStrings("../shader.glsl");
 	unsigned int shader = CreateShader(strings.VertexShader, strings.FragmentShader);
 	glUseProgram(shader);
 
 
-  /////////////TEXTURES//////////////////
-  unsigned int texture;
-  GLCall(glGenTextures(1, &texture));
-  GLCall(glBindTexture(GL_TEXTURE_2D, texture));
+ /* Texture texture1(ASSET_PATH "/sun.png");
+  texture1.setFilter(GL_CLAMP_TO_BORDER, GL_CLAMP_TO_BORDER, GL_LINEAR_MIPMAP_LINEAR, GL_LINEAR);
+  glActiveTexture(GL_TEXTURE0);
 
-  //setup of texture filtering wrapping
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  Texture texture2(ASSET_PATH "/wall.jpg");
+  texture2.setFilter(GL_CLAMP_TO_BORDER, GL_CLAMP_TO_BORDER, GL_LINEAR_MIPMAP_LINEAR, GL_LINEAR);
+  glActiveTexture(GL_TEXTURE1);
 
-  //load and generate the texture
-  int width, height, nChannels;
-  std::string path = ASSET_PATH "/wall.jpg";
-  unsigned char* data = stbi_load(path.c_str(), &width, &height, &nChannels, 0);
-  if(data)
-  {
-    GLCall(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data));
-    GLCall(glGenerateMipmap(GL_TEXTURE_2D));
-  }
-  else
-  {
-    std::cout << "FAILED TO LOAD TEXTURE\n";
-  }
-
-  stbi_image_free(data);
-
-  //connect texture variable(index=0) with ourTexture uniform
-	GLCall(glUniform1i(glGetUniformLocation(shader, "ourTexture"), 0));
-
-  /*
-  int locationOffset = glGetUniformLocation(shader, "uOffset");
-	ASSERT(locationOffset != -1);
-	glUniform4f(locationOffset, 1.0f, 1.0f, 0.0f, 0.0f);	
+  Texture texture3(ASSET_PATH "/sun.png");
+  texture3.setFilter(GL_CLAMP_TO_BORDER, GL_CLAMP_TO_BORDER, GL_LINEAR_MIPMAP_LINEAR, GL_LINEAR);
+  glActiveTexture(GL_TEXTURE2);*/
 
 
-	float rColor = 0.0f;
-	float rOffset = 0.0f;
-	float increment = 0.5f;*/
 
+/*  float radius = 0.5f;
+  int num_segments = 32; // The number of sides for the approximation
 
-  
-  /*glm::mat4 trans = glm::mat4(1.0f);
-  std::cout << glm::to_string(trans) << std::endl;
-  trans = glm::scale(trans, glm::vec3(1, 0.5, 0.5));
-  std::cout << glm::to_string(trans) << std::endl;
-  trans = glm::rotate(trans, glm::radians(90.0f), glm::vec3(0.0, 0.0, 1.0));
-  std::cout << glm::to_string(trans) << std::endl;
+  // Create a vector to hold the vertices
+  std::vector<glm::vec2> circle_vertices;
 
-  unsigned int transformLoc = glGetUniformLocation(shader, "transform");
-  glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));*/
+  // Add the center point
+  circle_vertices.push_back(glm::vec2(0.0f, 0.0f));
 
+  for (int i = 0; i <= num_segments; ++i) {
+    float angle = static_cast<float>(i) / static_cast<float>(num_segments) * 2.0f * glm::pi<float>();
+    float x = radius * glm::cos(angle);
+    float y = radius * glm::sin(angle);
+    circle_vertices.push_back(glm::vec2(x, y));
+  }*/
+                                         //
 	while (!m_window.windowShouldClose())
   {
       /* Render here */
 	    glClear(GL_COLOR_BUFFER_BIT);     
-    //  glActiveTexture(GL_TEXTURE0);
-      //glBindTexture(GL_TEXTURE_2D, texture);
 
-      GLCall(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT , nullptr));
-       /*      
-	    GLCall(glUniform4f(locationColor, 1.0f, 1.0f, rColor, 0.0f));
-	    GLCall(glUniform4f(locationOffset, 0.0f, rOffset, 0.0f, 0.0f));
-      GLCall(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT , nullptr));
 
-	    if(rColor > 1.0f) increment = -0.05f;
-	    if(rColor < 0.0f) increment = 0.05f;
-	    rColor += increment;
 
-      if(rOffset > 0.5f) increment = -0.05f;
-	    if(rOffset < -0.5f) increment = 0.05f;
-	    rOffset += increment;*/
+      //GLCall(glDrawArrays(GL_TRIANGLE_FAN, 0, circle_vertices.size()));
+
+      /*unsigned int transformLoc = glGetUniformLocation(shader, "transform");
+      // first container
+      // ---------------
+      glActiveTexture(GL_TEXTURE0);
+      GLCall(glBindTexture(GL_TEXTURE_2D, texture1.getId()));
+      glm::mat4 transform = glm::mat4(1.0f); // make sure to initialize matrix to identity matrix first
+      transform = glm::translate(transform, glm::vec3(0.5f, -0.5f, 0.0f));
+      transform = glm::rotate(transform, (float)glfwGetTime(), glm::vec3(0.0f, 0.0f, 1.0f));
+
+      glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(transform));
+      glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+      // second transformation
+      // ---------------------
+      glActiveTexture(GL_TEXTURE1);
+      GLCall(glBindTexture(GL_TEXTURE_2D, texture2.getId()));
+      transform = glm::mat4(1.0f); // reset it to identity matrix
+      transform = glm::translate(transform, glm::vec3(-0.5f, 0.5f, 0.0f));
+      float scaleAmount = static_cast<float>(sin(glfwGetTime()));
+      transform = glm::scale(transform, glm::vec3(scaleAmount, scaleAmount, scaleAmount));
+
+      glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(transform));                                                                                
+      glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+      
+      // third transformation
+      // ---------------------
+      glActiveTexture(GL_TEXTURE2);
+      GLCall(glBindTexture(GL_TEXTURE_2D, texture3.getId()));
+      transform = glm::mat4(1.0f); // reset it to identity matrix
+      transform = glm::translate(transform, glm::vec3(0.5f, 0.5f, 0.0f));
+      scaleAmount = static_cast<float>(sin(glfwGetTime()));
+      transform = glm::scale(transform, glm::vec3(scaleAmount, scaleAmount, scaleAmount));
+
+      glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(transform));                                                                                
+      glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);*/
+
 
       m_window.onUpdate();
   }
             
   glDeleteProgram(shader);
 
+  
   m_window.Shutdown(); 
 }
 

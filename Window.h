@@ -36,6 +36,7 @@ void Window::onUpdate() {
 
 
 void Window::Shutdown() {
+  glfwDestroyWindow(m_window);
   glfwTerminate();
 }
 
